@@ -20,6 +20,10 @@ Imports:
     here,
     utils,
     targets,
-    tarchetypes
+    tarchetypes, 
+    tidyverse,
+    tibble,
+    gtsummary,
+    gt
 Depends: 
     ggplot2
