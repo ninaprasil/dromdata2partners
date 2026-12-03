@@ -13,7 +13,13 @@ list(
   tar_target(name = raw_edna, command = get(load(raw_data_file))), #load charge object name, use 'get' for access
   
   # Select species data from Marseille in 2024
-  tar_target(name = data_mrs, command = select_mrs_data(raw_edna))
+  tar_target(name = data_mrs, command = select_mrs_data(raw_edna)),
+
+  #extract date min 
+  tar_target(name = date_min_clean, command = date_min(data_mrs)),
+  
+  #extract date max 
+  tar_target(name = date_max_clean, command = date_max(data_mrs))
 
 )
 
