@@ -6,9 +6,6 @@ execute:
     echo: false
 ---
 
-
-
-
 ::: {#fig-dromadaire}
 ![](pictures/camel.jpg)
 
@@ -21,3 +18,15 @@ date_max <- targets::tar_read(date_max_clean)
 ```
 
 Les échantillons ont été prélevés entre le `{r} date_min` et le `{r} date_max`. 
+
+```{r}
+#| label: 'tbl-sp_per_site'
+#| tbl-cap: "Nombre d'espèces distinctes par site"
+#| echo: false
+
+targets::tar_load("df_sp_per_site")
+
+knitr::kable(df_sp_per_site)
+```
+
+D'après nos analyses réalisées à Marseille en 2024, on décompte `{r} nrow(df_sp_per_site)` sites, au sein desquels on a identifié plusieurs espèces différentes. Le @tbl-sp_per_site représente le nombre d'espèces distinctes par site. Le site où l'on a identifié le plus d'espèces est `{r} df_sp_per_site[df_sp_per_site$n_species == max(df_sp_per_site$n_species), "site"]`, dénombrant `{r} df_sp_per_site[df_sp_per_site$n_species == max(df_sp_per_site$n_species), "n_species"]` espèces. 
