@@ -13,7 +13,10 @@ list(
   tar_target(name = raw_edna, command = get(load(raw_data_file))), #load charge object name, use 'get' for access
   
   # Select species data from Marseille in 2024
-  tar_target(name = data_mrs, command = select_mrs_data(raw_edna))
+  tar_target(name = data_mrs, command = select_mrs_data(raw_edna)),
+
+  # Count the number of distinct species per site
+  tar_target(name = df_sp_per_site, command = nb_sp_per_site(data_mrs))
 
 )
 
