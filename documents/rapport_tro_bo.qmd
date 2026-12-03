@@ -1,8 +1,12 @@
 ---
-title: ''
-authors:
-format: HTML
+title: Report
+authors: "Nina, Natalia, Clara, Benjamin, Julia"
+format: html
 execute: 
     echo: false
 ---
+::: {#fig-dromadaire}
+![](../pictures/camel.jpg)
 
+La dromteam
+:::
