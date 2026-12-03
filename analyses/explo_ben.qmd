@@ -1,0 +1,71 @@
+
+#installing packages and lcoal deps
+```{r}
+install.packages ("pak")
+pak::local_install_deps()
+devtools::load_all()
+```
+
+#filter les données de 2024 
+```{r}
+list(
+    
+  # Make the workflow depend on raw data files
+  tar_target(
+    name = raw_data_file,
+    command = here::here("data", "assignations_clean-data_v2026-05-21.RData"),
+    format = "file"
+  ),
+  # Select data from 2024
+    tar_target(
+    name = edna_2024,
+    command = here::here(raw_data_file |> filter(year == 2024))
+  ),
+  tar_target(
+    name = edna_2024_marseille,
+    command = here::here(edna_2024 |> filter(quartier_maritime == "Marseille"))
+  ),
+  
+)
+
+```
+
+
+```{r}
+  # Use the edna_2024_marseille file and count the number of sites
+
+data_mrs <-tibble::as_tibble(read.table(file=here::here("data","assignations_clean-data_v2026-05-21.RData"), sep=";", header = TRUE)) |> 
+    dplyr::filter(
+    dplyr::when_any(
+      year == "2024.00",
+      quartier_maritime == "Marseille"))
+
+
+    
+#faire un tableau récap du nombre de site
+data_mrs |> 
+  gtsummary::tbl_summary(
+    by = sex,
+    type = list(
+      all_continuous() ~ "continuous2",
+      all_categorical() ~ "categorical"),   # divide the entire table by sex variable
+    statistic = list(
+      all_continuous() ~ c("{mean} ({sd})",        # stats and formating for continuous colomns
+                           "{median}",                  
+                            "{min}, {max}"),
+      all_categorical() ~ "{n}"),   # stats and formating for categorial colomns
+    digits = all_continuous() ~ 1,                              # round for continuous colomns
+            #we want to print several statistics
+    label = list(
+      stage ~ "Life stages",
+      tray ~ "Larvae tray Id",
+      length ~ "Length (in mm)"),
+    missing_text = "Missing")                              #how missing text should be displayed
+  
+  
+  
+
+
+
+
+```
