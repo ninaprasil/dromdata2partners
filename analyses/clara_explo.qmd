@@ -1,0 +1,22 @@
+## Compute the number of species per site
+
+```{r}
+df <- eDNA |>
+    dplyr::filter(quartier_maritime == "Marseille")
+
+nb_sp_per_site <- function(df) {
+    df_sp_per_site <- aggregate(data = df, species ~ site, FUN = function(x) length(unique(x)))
+    colnames(df_sp_per_site) <- c("site", "n_species")
+
+    return(df_sp_per_site)
+}
+```
+
+## Print a table provinding the number of species per site
+
+```{r}
+knitr::kable(
+    df_sp_per_site,
+    caption = "Nombre d'espèces distinctes par site"
+)
+```
