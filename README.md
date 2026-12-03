@@ -51,3 +51,12 @@ This project is released under the
 ## References
 
 Coming soon...
+
+## To do
+Nombre de site 
+Nombre de filtre par site 
+Nombre d'espèce par site (dans intégré dans le texte)
+Frequence d'occurence site (base sur nombre de fois qu'elles ont ete trouve dans des filtres) (sortie = tableau avec les + abondantes) ptites photos pour le kiff 
+Plot de diversite alpha 
+Carte (en option)
+ptit texte pour raconter ce qu'il s'est passé (genre date ect)
