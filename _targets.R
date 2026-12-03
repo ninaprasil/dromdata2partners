@@ -7,13 +7,15 @@ tar_source()
 
 list(
   # Make the workflow depend on raw data files
-  tar_target(name = raw_data_file, command = here::here("data", "assignations_clean-data_v2026-05-21.RData"), format = "file"),
-  
-  # Read data 
+  tar_target(
+    name = raw_data_file,
+    command = here::here("data", "assignations_clean-data_v2026-05-21.RData"),
+    format = "file"
+  ),
+
+  # Read data
   tar_target(name = raw_edna, command = get(load(raw_data_file))), #load charge object name, use 'get' for access
-  
+
   # Select species data from Marseille in 2024
   tar_target(name = data_mrs, command = select_mrs_data(raw_edna))
-
 )
-
