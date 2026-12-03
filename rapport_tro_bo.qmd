@@ -1,0 +1,23 @@
+---
+title: Report
+authors: "Nina, Natalia, Clara, Benjamin, Julia"
+format: html
+execute: 
+    echo: false
+---
+
+
+
+
+::: {#fig-dromadaire}
+![](pictures/camel.jpg)
+
+La dromteam
+:::
+
+```{r}
+date_min <- targets::tar_read(date_min_clean)
+date_max <- targets::tar_read(date_max_clean)
+```
+
+Les échantillons ont été prélevés entre le `{r} date_min` et le `{r} date_max`. 
