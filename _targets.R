@@ -11,7 +11,7 @@ list(
              format = "file"),
   
   # Select data from 2024
-  tar_target(name = edna_2024, command = here::here(raw_data_file |> filter(year == 2024)) )
+  tar_target(name = edna_2024, command = here::here(raw_data_file |> filter(year == 2024)))
 
 
 )
