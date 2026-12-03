@@ -11,3 +11,6 @@ file.create(here::here('.here'))
 # Initialise targets
 # file.create(here::here('_targets.R')) #Only once at the beginning of the project (by one person)
 
+targets::tar_make()
+
+targets::tar_visnetwork()
