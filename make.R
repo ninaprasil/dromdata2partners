@@ -9,5 +9,5 @@ dir.create(here::here("documents"))
 file.create(here::here('.here'))
 
 # Initialise targets
-file.create(here::here('_targets.R'))
+# file.create(here::here('_targets.R')) #Only once at the beginning of the project (by one person)
 
