@@ -13,7 +13,12 @@ list(
   tar_target(name = raw_edna, command = get(load(raw_data_file))), #load charge object name, use 'get' for access
   
   # Select species data from Marseille in 2024
-  tar_target(name = data_mrs, command = select_mrs_data(raw_edna))
+  tar_target(name = data_mrs, command = select_mrs_data(raw_edna)),
+
+  # Make sampling map
+  tar_target(name = map_path, command = mrs_map(data_mrs), format = "file")
+
+
 
 )
 
