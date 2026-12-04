@@ -18,7 +18,26 @@ La dromteam
 ```{r}
 date_min <- targets::tar_read(date_min_clean)
 date_max <- targets::tar_read(date_max_clean)
-ville <- targets::tar_read(ville)
+targets::tar_load(ville)
 ```
 
 Dans le cadre du projet DromadR, nous avons pu travailler avec vous sur le site de `{r} ville`. Les échantillons ont été prélevés entre le `{r} date_min` et le `{r} date_max`. 
+
+
+```{r}
+# Load map
+
+targets::tar_load(map_path)
+```
+
+
+```{r}
+#| label: fig-map_mrs
+#| fig-cap: !expr paste0("Sites d'échantillonnages prospectés à ", ville, ", dans le Parc National des Calanques. Les zones strictement protégées sont représentées en bleu marine (interdiction de prélèvement), à l'inverse des zones ne faisant pas l'objet d'interdictions de prélèvement (en bleu clair).")
+
+knitr::include_graphics(map_path) # Need to do it in code cell to call path (and not object directly)
+
+```
+
+Les prélèvements ont été réalisés dans le Parc National des Calanques (@fig-map_mrs).
+
