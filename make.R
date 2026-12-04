@@ -18,4 +18,4 @@ targets::tar_make()
 targets::tar_visnetwork()
 
 # Visualise quarto
-quarto::quarto_render("rapport_tro_bo.qmd")
+#quarto::quarto_render("rapport_tro_bo.qmd") #now included as target !
