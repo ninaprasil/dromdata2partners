@@ -1,0 +1,100 @@
+::: {.title-slide-container}
+::: {.title-slide-content}
+:::: {.columns}
+
+<!-- Title slide logo -->
+::: {.column .logo width="32%"}
+![](images/camel.jpg)
+:::
+
+<!-- Title slide content -->
+::: {.column .information width="68%"}
+
+::: {.title}
+From data 2 partners
+:::
+
+::: {.subtitle}
+An automatic report for partners of sampling sites
+:::
+
+::: {.date}
+```{r}
+#| echo: false
+#| results: asis
+olocale <- Sys.getlocale("LC_TIME")
+invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
+cat(format(Sys.Date(), "%B %Y"))
+invisible(Sys.setlocale("LC_TIME", olocale))
+```
+:::
+
+:::: {.columns .authors}
+
+::: {.column .author width="18%"}
+Clara<br/>
+:::
+
+::: {.column .author width="18%"}
+Natalia<br/>
+:::
+
+
+::: {.column .author width="18%"}
+Benjamin<br/>
+:::
+
+::: {.column .author width="18%"}
+Nina<br/>
+:::
+
+::: {.column .author width="18%"}
+Julia<br/>
+:::
+
+<!-- Close {.columns .authors} -->
+::::
+
+:::: {.columns .affiliations}
+
+::: {.column .affiliation width="18%"}
+ANSES Maisons-Alfort
+<br/>
+:::
+
+
+::: {.column .affiliation width="18%"}
+Post-doc
+:::
+
+::: {.column .affiliation width="18%"}
+CBGP
+:::
+
+::: {.column .affiliation width="18%"}
+MNHN
+:::
+
+::: {.column .affiliation width="18%"}
+CBGP
+:::
+
+<br>
+
+aka la Dromteam
+
+
+<!-- Close {.columns .affiliations} -->
+::::
+
+<!-- Close {.column .information} -->
+:::
+
+<!-- Close {.columns} -->
+::::
+
+<!-- Close {.title-slide-content} -->
+:::
+
+<!-- Close {.title-slide-container} -->
+:::

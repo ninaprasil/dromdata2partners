@@ -1,0 +1,97 @@
+# Le projet
+
+
+
+## Le projet
+
+On a souvent besoin de faire des retours aux partenaires chez qui on part échantillonner **MAIS** on se retrouve à faire X fois des rapports similaires...
+
+<br>
+
+
+:::: {.columns}
+
+::: {.column width=50%}
+::: {.fragment .fade-in}
+**Objectif**
+
+Avoir un rappport qui se rempli automatiquement avec des jolies figures
+
+![](images/think.gif){width=25%}
+:::
+:::
+
+
+::: {.column .center width=50%}
+::: {.fragment .fade-in}
+**Comment faire ?**
+
+Quarto va nous aider !
+
+![](images/quarto.png){width=50%}
+:::
+:::
+::::
+
+::: {.fragment .fade-in}
+Au boulot ! 
+:::
+
+
+# La méthode
+
+
+
+## La méthode et les outils utilisés
+
+
+:::: {.columns}
+
+::: {.column width=30%}
+::: {.fragment .fade-in}
+**Git**
+
+On utilise git pour travailler à 5
+
+{{< fa brands github size=6x >}}
+
+Chacun fait son analyse et son morceau du rapport. En théorie c'est super en pratique à 5 c'est pas évident...
+:::
+
+::: {.fragment .fade-in}
+[**Quarto**]{style="display: block; margin-top: 6rem;"}
+
+On a pu ensuite insérer tous nos résultats et des phrases types dans quarto
+:::
+:::
+
+
+
+::: {.column width=70%}
+::: {.fragment .fade-in}
+**Targets**
+
+On a fait un pipeline targets pour tout le monde
+```{r}
+targets::tar_visnetwork()
+```
+Et il **marche** {{< fa heart size=2x >}}
+:::
+:::
+::::
+
+::: {.fragment .fade-in}
+Et...
+:::
+
+
+
+# Résultat
+
+
+
+## Le beau rapport
+
+```{r}
+htmltools::includeHTML("rapport_tro_bo.html")
+```
