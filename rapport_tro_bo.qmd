@@ -6,9 +6,6 @@ execute:
     echo: false
 ---
 
-
-
-
 ::: {#fig-dromadaire}
 ![](pictures/camel.jpg)
 
@@ -21,8 +18,7 @@ date_max <- targets::tar_read(date_max_clean)
 targets::tar_load(ville)
 ```
 
-Dans le cadre du projet DromadR, nous avons pu travailler avec vous sur le site de `{r} ville`. Les échantillons ont été prélevés entre le `{r} date_min` et le `{r} date_max`. 
-
+Dans le cadre du projet DromadR, nous avons pu travailler avec vous sur le site de `{r} ville`. Les échantillons ont été prélevés dans le Parc National des Calanques (@fig-map_mrs) entre le `{r} date_min` et le `{r} date_max`. 
 
 ```{r}
 # Load map
@@ -39,5 +35,27 @@ knitr::include_graphics(map_path) # Need to do it in code cell to call path (and
 
 ```
 
-Les prélèvements ont été réalisés dans le Parc National des Calanques (@fig-map_mrs).
+
+```{r}
+#| label: 'tbl-sp_per_site'
+#| tbl-cap: "Nombre d'espèces distinctes par site"
+#| echo: false
+
+targets::tar_load("df_sp_per_site")
+
+knitr::kable(df_sp_per_site)
+```
+
+D'après nos analyses, on décompte `{r} nrow(df_sp_per_site)` sites, au sein desquels on a identifié plusieurs espèces différentes. Le @tbl-sp_per_site représente le nombre d'espèces distinctes par site. Le site où l'on a identifié le plus d'espèces est `{r} df_sp_per_site[df_sp_per_site$n_species == max(df_sp_per_site$n_species), "site"]`, dénombrant `{r} df_sp_per_site[df_sp_per_site$n_species == max(df_sp_per_site$n_species), "n_species"]` espèces. 
+
+```{r}
+#| label: 'fig-sp_per_spygen'
+#| tbl-cap: "Nombre d'espèces distinctes par filtre"
+#| echo: false
+
+targets::tar_load("df_sp_per_spygen")
+targets::tar_read("fig_sp_per_spygen")
+```
+
+Ensuite, la @fig-sp_per_spygen représente le nombre d'espèces distinctes par filtre (notre unité d'analyse). On dénombre `{r} nrow(df_sp_per_spygen)` filtres (toujours à Marseille, pour l'année 2024). Les filtres contiennent entre `{r} min(df_sp_per_spygen$n_species)` et `{r} max(df_sp_per_spygen$n_species)` espèces, avec une moyenne de `{r} mean(df_sp_per_spygen$n_species)` espèces. 
 

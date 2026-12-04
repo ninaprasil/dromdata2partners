@@ -30,4 +30,14 @@ list(
 
   #extract city name
   tar_target(name = ville, command = city(data_mrs))
+
+  # Count the number of distinct species per site
+  tar_target(name = df_sp_per_site, command = nb_sp_per_site(data_mrs)),
+
+  # Count the number of distinct species per spygen
+  tar_target(name = df_sp_per_spygen, command = nb_sp_per_spygen(data_mrs)),
+
+  # Plot the number of distinct species per spygen
+  tar_target(name = fig_sp_per_spygen, command = plot_sp_per_spygen(df_sp_per_spygen))
+  
 )
