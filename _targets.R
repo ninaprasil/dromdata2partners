@@ -16,12 +16,19 @@ list(
   tar_target(name = data_mrs, command = select_mrs_data(raw_edna)),
 
   # Count the number of distinct species per site
-  tar_target(name = df_sp_per_site, command = nb_sp_per_site(data_mrs))
+  tar_target(name = df_sp_per_site, command = nb_sp_per_site(data_mrs)),
 
   #extract date min 
   tar_target(name = date_min_clean, command = date_min(data_mrs)),
   
   #extract date max 
-  tar_target(name = date_max_clean, command = date_max(data_mrs))
+  tar_target(name = date_max_clean, command = date_max(data_mrs)),
+
+  # Count the number of distinct species per spygen
+  tar_target(name = df_sp_per_spygen, command = nb_sp_per_spygen(data_mrs)),
+
+  # Plot the number of distinct species per spygen
+  tar_target(name = fig_sp_per_spygen, command = plot_sp_per_spygen(df_sp_per_spygen))
+  
 )
 

@@ -30,3 +30,14 @@ knitr::kable(df_sp_per_site)
 ```
 
 D'après nos analyses réalisées à Marseille en 2024, on décompte `{r} nrow(df_sp_per_site)` sites, au sein desquels on a identifié plusieurs espèces différentes. Le @tbl-sp_per_site représente le nombre d'espèces distinctes par site. Le site où l'on a identifié le plus d'espèces est `{r} df_sp_per_site[df_sp_per_site$n_species == max(df_sp_per_site$n_species), "site"]`, dénombrant `{r} df_sp_per_site[df_sp_per_site$n_species == max(df_sp_per_site$n_species), "n_species"]` espèces. 
+
+```{r}
+#| label: 'fig-sp_per_spygen'
+#| tbl-cap: "Nombre d'espèces distinctes par filtre"
+#| echo: false
+
+targets::tar_load("df_sp_per_spygen")
+targets::tar_read("fig_sp_per_spygen")
+```
+
+Ensuite, la @fig-sp_per_spygen représente le nombre d'espèces distinctes par filtre (notre unité d'analyse). On dénombre `{r} nrow(df_sp_per_spygen)` filtres (toujours à Marseille, pour l'année 2024). Les filtres contiennent entre `{r} min(df_sp_per_spygen$n_species)` et `{r} max(df_sp_per_spygen$n_species)` espèces, avec une moyenne de `{r} mean(df_sp_per_spygen$n_species)` espèces. 
