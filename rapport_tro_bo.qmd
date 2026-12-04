@@ -9,9 +9,6 @@ execute:
 ---
 
  
-![](pictures/camel.jpg)
-
-La dromteam
 
 
 ```{r}
@@ -130,3 +127,7 @@ Et voici la preuve que notre recherche est... __roulement de tambours !!! REPROD
 targets::tar_visnetwork()
 ```
 
+
+![](pictures/camel.jpg)
+
+La dromteam
