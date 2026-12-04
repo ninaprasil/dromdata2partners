@@ -1,0 +1,26 @@
+---
+title: Report
+authors: "Nina, Natalia, Clara, Benjamin, Julia"
+format: html
+execute: 
+    echo: false
+---
+::: {#fig-dromadaire}
+![](../pictures/camel.jpg)
+
+La dromteam
+:::
+
+
+#Création de la sélection
+```{r}
+
+targets::tar_load("top_5_par_site")
+```
+
+ #Création du tableau
+
+ Ce tableau présente les 5 familles qui apparaissent le plus fréquemment pour chaque site d'échantillonnage.
+ ```{r}
+ targets::tar_read("tableau_gt")
+ ```

@@ -1,4 +1,3 @@
-
 # Initialise compendium structure
 dir.create(here::here("data"))
 dir.create(here::here("outputs"))
@@ -14,3 +13,5 @@ file.create(here::here('.here'))
 targets::tar_make()
 
 targets::tar_visnetwork()
+
+quarto::quarto_render("documents", "rapport_tro_bo.qmd")
