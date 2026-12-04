@@ -1,22 +1,26 @@
 ---
-title: Report
+title: Rapport - Analyse des espèces présentes dans des aires marines protégées 
 authors: "Nina, Natalia, Clara, Benjamin, Julia"
-format: html
+format: 
+    html:
+        html-table-processing: none
 execute: 
     echo: false
 ---
 
-::: {#fig-dromadaire}
-![](../pictures/camel.jpg)
+ 
+![](pictures/camel.jpg)
 
 La dromteam
-:::
+
 
 ```{r}
 date_min <- targets::tar_read(date_min_clean)
 date_max <- targets::tar_read(date_max_clean)
 targets::tar_load(ville)
 ```
+
+## Présentation de la zone d'étude
 
 Dans le cadre du projet DromadR, nous avons pu travailler avec vous sur le site de `{r} ville`. Les échantillons ont été prélevés dans le Parc National des Calanques (@fig-map_mrs) entre le `{r} date_min` et le `{r} date_max`. 
 
@@ -35,6 +39,7 @@ knitr::include_graphics(map_path) # Need to do it in code cell to call path (and
 
 ```
 
+## Nombre d'espèces par filtre
 
 ```{r}
 #| label: 'tbl-sp_per_site'
@@ -48,6 +53,7 @@ knitr::kable(df_sp_per_site)
 
 Au sein des `{r} nrow(df_sp_per_site)` sites, nous avons identifié plusieurs espèces. Le @tbl-sp_per_site représente le nombre d'espèces par site. Le site où l'on a identifié le plus d'espèces est `{r} df_sp_per_site[df_sp_per_site$n_species == max(df_sp_per_site$n_species), "site"]`, dénombrant `{r} df_sp_per_site[df_sp_per_site$n_species == max(df_sp_per_site$n_species), "n_species"]` espèces. 
 
+
 ```{r}
 #| label: 'fig-sp_per_spygen'
 #| tbl-cap: "Nombre d'espèces distinctes par filtre"
@@ -55,26 +61,72 @@ Au sein des `{r} nrow(df_sp_per_site)` sites, nous avons identifié plusieurs es
 
 targets::tar_load("df_sp_per_spygen")
 targets::tar_read("fig_sp_per_spygen")
+
 ```
 
 Ensuite, la @fig-sp_per_spygen représente le nombre d'espèces distinctes par filtre (notre unité d'analyse). On dénombre `{r} nrow(df_sp_per_spygen)` filtres (toujours à `{r} ville`, pour l'année 2024). Les filtres contiennent entre `{r} min(df_sp_per_spygen$n_species)` et `{r} max(df_sp_per_spygen$n_species)` espèces, avec une moyenne de `{r} mean(df_sp_per_spygen$n_species)` espèces. 
 
+## Fréquence d'occurence des familles
 
-# Création de la sélection
+Ce tableau présente les 5 familles qui apparaissent le plus fréquemment pour chaque site d'échantillonnage.
+
 ```{r}
-
 targets::tar_load("top_5_par_site")
 ```
 
- # Création du tableau
 
- Ce tableau présente les 5 familles qui apparaissent le plus fréquemment pour chaque site d'échantillonnage.
+
+
  ```{r}
- targets::tar_read("tableau_gt")
+ #| label: "tab-freq"
+ #| tbl-cap: "Fréquence d'occurence des familles en fonction des sites d'échantillonnage"
+
+
+
+
+tableau_gt <- top_5_par_site |>
+    dplyr::select(site, family, n_filters_family, total_filters, freq) |>
+    gt::gt(groupname_col = "site") |>
+    gt::tab_header(
+      title = "Top 5 des familles majoritaires par site d'échantillonnage"
+    ) |>
+    gt::cols_label(
+      family = "Famille",
+      n_filters_family = "Nombre d'apparition dans les filtres",
+      total_filters = "Nombre total de filtres",
+      freq = "Fréquence d'apparition dans les filtres (%)"
+    ) |>
+    gt::fmt_number(
+      columns = freq,
+      decimals = 0
+    ) |>
+    # 1. Mettre le titre en gras
+    gt::tab_style(
+      style = gt::cell_text(weight = "bold"),
+      locations = gt::cells_title(groups = "title")
+    ) |>
+    # 2. Mettre les en-têtes de colonnes en gras
+    gt::tab_style(
+      style = gt::cell_text(weight = "bold"),
+      locations = gt::cells_column_labels()
+    ) |>
+    # 3. Mettre les noms de site en italique, gras et centrés
+    gt::tab_style(
+      style = gt::cell_text(
+        style = "italic",
+        weight = "bold",
+        align = "center"
+      ),
+      locations = gt::cells_row_groups()
+    )
+
+    tableau_gt
  ```
 
 Et voici la preuve que notre recherche est... __roulement de tambours !!! REPRODUCTIBLE !!!__ 
+
 ```{r}
 #| fig-cap: Tadaaaaa
 targets::tar_visnetwork()
 ```
+

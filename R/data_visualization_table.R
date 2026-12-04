@@ -81,7 +81,8 @@ table_top_5_mrs <- function(top_5_par_site) {
         align = "center"
       ),
       locations = gt::cells_row_groups()
-    )
+    ) |>
+    gt::as_raw_html()
 
   return(tableau_gt)
 }
