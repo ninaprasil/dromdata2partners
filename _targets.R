@@ -19,7 +19,10 @@ list(
   tar_target(name = date_min_clean, command = date_min(data_mrs)),
   
   #extract date max 
-  tar_target(name = date_max_clean, command = date_max(data_mrs))
+  tar_target(name = date_max_clean, command = date_max(data_mrs)),
+
+  #extract city name 
+  tar_target(name = ville, command = city (data_mrs))
 
 )
 

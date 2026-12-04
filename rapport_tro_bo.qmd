@@ -18,6 +18,7 @@ La dromteam
 ```{r}
 date_min <- targets::tar_read(date_min_clean)
 date_max <- targets::tar_read(date_max_clean)
+ville <- targets::tar_read(ville)
 ```
 
-Les échantillons ont été prélevés entre le `{r} date_min` et le `{r} date_max`. 
+Dans le cadre du projet DromadR, nous avons pu travailler avec vous sur le site de `{r} ville`. Les échantillons ont été prélevés entre le `{r} date_min` et le `{r} date_max`. 

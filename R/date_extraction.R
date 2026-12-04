@@ -38,3 +38,17 @@ date_max_clean <- format(x = lubridate::ymd(max),
     format = "%d %B %Y")
   return (date_max_clean)
 }
+
+#' Donne la ville de travail automatiquement
+#'
+#' @param data jeu de donnée déjà filtré 
+#'
+#' @returns
+#'
+#' @export
+#' @examples
+
+city <- function (data){
+  ville <- unique(data$quartier_maritime)
+  return(ville)
+}
