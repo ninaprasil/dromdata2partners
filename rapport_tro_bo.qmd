@@ -7,7 +7,7 @@ execute:
 ---
 
 ::: {#fig-dromadaire}
-![](pictures/camel.jpg)
+![](../pictures/camel.jpg)
 
 La dromteam
 :::
@@ -58,6 +58,20 @@ targets::tar_read("fig_sp_per_spygen")
 ```
 
 Ensuite, la @fig-sp_per_spygen représente le nombre d'espèces distinctes par filtre (notre unité d'analyse). On dénombre `{r} nrow(df_sp_per_spygen)` filtres (toujours à `{r} ville`, pour l'année 2024). Les filtres contiennent entre `{r} min(df_sp_per_spygen$n_species)` et `{r} max(df_sp_per_spygen$n_species)` espèces, avec une moyenne de `{r} mean(df_sp_per_spygen$n_species)` espèces. 
+
+
+# Création de la sélection
+```{r}
+
+targets::tar_load("top_5_par_site")
+```
+
+ # Création du tableau
+
+ Ce tableau présente les 5 familles qui apparaissent le plus fréquemment pour chaque site d'échantillonnage.
+ ```{r}
+ targets::tar_read("tableau_gt")
+ ```
 
 Et voici la preuve que notre recherche est... __roulement de tambours !!! REPRODUCTIBLE !!!__ 
 ```{r}

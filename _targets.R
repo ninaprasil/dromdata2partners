@@ -41,5 +41,10 @@ list(
   tar_target(
     name = fig_sp_per_spygen,
     command = plot_sp_per_spygen(df_sp_per_spygen)
-  )
+  ),
+
+  #select top 5 families in each site and display frequency
+  tar_target(name = top_5_par_site, command = select_top_5_mrs(data_mrs)),
+
+  tar_target(name = tableau_gt, command = table_top_5_mrs(top_5_par_site))
 )
