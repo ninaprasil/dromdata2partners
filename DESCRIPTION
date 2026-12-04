@@ -10,7 +10,6 @@ Authors@R:
     person(given = "Natalia"),
     person(given = "Nina"),
     person(given = "Julia")
-
 Description: Analyse eDNA data and create a nice qmd report.
 License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
     license
@@ -21,6 +20,10 @@ Imports:
     here,
     utils,
     targets,
-    tarchetypes
+    tarchetypes, 
+    tidyverse,
+    tibble,
+    gtsummary,
+    gt
 Depends: 
     ggplot2
